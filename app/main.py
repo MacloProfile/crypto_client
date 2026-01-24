@@ -1,7 +1,11 @@
 from fastapi import FastAPI
-from app.api.routes import router
-from app.core.config import settings
+from app.api.routes import prices, health
 
-app = FastAPI(title=settings.APP_NAME)
+app = FastAPI(
+    title="Crypto Price Service",
+    description="API для получения цен криптовалюты",
+    version="1.0.0"
+)
 
-app.include_router(router)
+app.include_router(prices.router)
+app.include_router(health.router)
