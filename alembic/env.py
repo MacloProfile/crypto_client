@@ -8,6 +8,7 @@ from alembic import context
 
 import os
 from dotenv import load_dotenv
+
 from app.infrastructure.models import Base
 
 load_dotenv()
@@ -90,3 +91,5 @@ if context.is_offline_mode():
     run_migrations_offline()
 else:
     run_migrations_online()
+
+print("TABLES:", Base.metadata.tables.keys())

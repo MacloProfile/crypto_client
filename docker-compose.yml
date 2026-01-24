@@ -10,6 +10,22 @@ services:
       - .env
     ports:
       - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - redis
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: celery_worker
+    command: celery -A app.workers.celery_app.celery_app worker --loglevel=info
+    env_file:
+      - .env
+    volumes:
+      - .:/app
     depends_on:
       - db
       - redis
@@ -23,6 +39,8 @@ services:
       POSTGRES_DB: ${POSTGRES_DB}
     ports:
       - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
 
   redis:
     image: redis:7
@@ -30,14 +48,5 @@ services:
     ports:
       - "6379:6379"
 
-  worker:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: celery_worker
-    command: celery -A app.workers.celery_app.celery_app worker --loglevel=info
-    env_file:
-      - .env
-    depends_on:
-      - db
-      - redis
+volumes:
+  postgres_data:
