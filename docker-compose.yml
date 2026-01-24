@@ -62,5 +62,14 @@ services:
     ports:
       - "6379:6379"
 
+  tests:
+    build: .
+    command: pytest -v --asyncio-mode=auto
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+
+
 volumes:
   postgres_data:

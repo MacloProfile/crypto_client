@@ -3,8 +3,12 @@ uvicorn[standard]>=0.27
 sqlalchemy>=2.0
 alembic>=1.12
 asyncpg>=0.29
-celery>=5.3
+celery[asyncio]>=5.3
 redis>=5.0
 aiohttp>=3.9
 python-dotenv>=1.0
 psycopg2-binary
+pytest
+pytest-asyncio
+httpx==0.24.1
+aiosqlite

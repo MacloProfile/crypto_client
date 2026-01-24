@@ -16,16 +16,17 @@ def fetch_prices_task():
             updater = PriceUpdater(session)
             await updater.fetch_and_save()
 
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)
     try:
-        loop.run_until_complete(main())
-    finally:
-        loop.close()
+        loop = asyncio.get_event_loop()
+    except RuntimeError:
+        loop = asyncio.new_event_loop()
+        asyncio.set_event_loop(loop)
+
+    loop.run_until_complete(main())
 
 
 celery_app.conf.beat_schedule = {
-    "fetch-prices-every-minute": {
+    "fetch-prices-every-60-seconds": {
         "task": "app.tasks.price_tasks.fetch_prices_task",
         "schedule": 60.0,
     },
