@@ -21,7 +21,21 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: celery_worker
-    command: celery -A app.workers.celery_app.celery_app worker --loglevel=info
+    command: celery -A app.tasks.price_tasks worker --loglevel=info
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+    depends_on:
+      - db
+      - redis
+
+  beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: celery_beat
+    command: celery -A app.tasks.price_tasks beat --loglevel=info
     env_file:
       - .env
     volumes:
