@@ -22,7 +22,7 @@ class PriceRepository:
             timestamp=timestamp,
         )
         self.session.add(entity)
-        await self.session.commit()
+        await self.session.flush()
         await self.session.refresh(entity)
         return entity
 
