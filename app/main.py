@@ -7,5 +7,5 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.include_router(prices.router)
-app.include_router(health.router)
+app.include_router(prices.router, prefix="/api/v1")
+app.include_router(health.router, prefix="/api/v1")

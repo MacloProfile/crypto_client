@@ -15,7 +15,7 @@ async def test_prices_all_endpoint():
 
     with patch("app.infrastructure.repositories.price.PriceRepository.get_all_by_ticker", new=mock_get_all_by_ticker):
         async with AsyncClient(app=app, base_url="http://test") as ac:
-            response = await ac.get("/prices/all?ticker=BTC")
+            response = await ac.get("/api/v1/prices/all?ticker=BTC")
             assert response.status_code == 200
             assert response.json() == mock_prices
 
@@ -31,7 +31,7 @@ async def test_prices_latest_endpoint():
     with patch("app.infrastructure.repositories.price.PriceRepository.get_latest_by_ticker",
                new=mock_get_latest_by_ticker):
         async with AsyncClient(app=app, base_url="http://test") as ac:
-            response = await ac.get("/prices/latest?ticker=ETH")
+            response = await ac.get("/api/v1/prices/latest?ticker=ETH")
             assert response.status_code == 200
             assert response.json() == mock_price
 
@@ -48,6 +48,6 @@ async def test_prices_filter_endpoint():
 
     with patch("app.infrastructure.repositories.price.PriceRepository.get_by_date_range", new=mock_get_by_date_range):
         async with AsyncClient(app=app, base_url="http://test") as ac:
-            response = await ac.get("/prices/filter?ticker=BTC&from=1234567880&to=1234567920")
+            response = await ac.get("/api/v1/prices/filter?ticker=BTC&from=1234567880&to=1234567920")
             assert response.status_code == 200
             assert response.json() == mock_prices
